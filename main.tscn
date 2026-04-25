@@ -1,0 +1,248 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="PackedScene" path="res://player/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://prefabs/HUD.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://prefabs/StartScreen.tscn" id="3_start"]
+[ext_resource type="PackedScene" path="res://prefabs/TerrorScreen.tscn" id="4_terror"]
+[ext_resource type="PackedScene" path="res://prefabs/ResultsScreen.tscn" id="5_results"]
+[ext_resource type="Script" path="res://scripts/game_director.gd" id="6_director"]
+[ext_resource type="Script" path="res://scripts/dish_spawner.gd" id="7_spawner"]
+[ext_resource type="Script" path="res://scripts/trash_can.gd" id="15_trash"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/sink_0.glb" id="8_sink"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/faucet_0.glb" id="9_faucet"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/rack_0.glb" id="10_rack"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/bin_0.glb" id="11_bin"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/clock_0.glb" id="12_clock"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/shelf_0.glb" id="13_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/drain_0.glb" id="14_drain"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_1"]
+sky_top_color = Color(0.4, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.7, 0.55, 0.45, 1)
+ground_horizon_color = Color(0.4, 0.35, 0.3, 1)
+ground_bottom_color = Color(0.2, 0.15, 0.1, 1)
+sun_angle_max = 60.0
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("Sky_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+ambient_light_color = Color(0.85, 0.82, 0.78, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.15
+adjustment_enabled = true
+adjustment_saturation = 1.15
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(14, 0.2, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(14, 0.2, 14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.75, 0.72, 0.68, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_long"]
+size = Vector3(14, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_long"]
+size = Vector3(14, 3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.88, 0.86, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_short"]
+size = Vector3(0.2, 3, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_short"]
+size = Vector3(0.2, 3, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape_counter"]
+size = Vector3(7.0, 0.9, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter"]
+size = Vector3(7.0, 0.9, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_counter"]
+albedo_color = Color(0.25, 0.28, 0.32, 1)
+metallic = 0.4
+roughness = 0.3
+
+[sub_resource type="BoxShape3D" id="BoxShape_trash_sensor"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, 0, -0.6, 0.3, 0.866, 0.4, 0.52, -0.5, 0.693, 4, 8, 3)
+light_energy = 1.1
+light_color = Color(1, 0.95, 0.85, 1)
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="CeilingLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+light_energy = 1.4
+light_color = Color(1, 0.92, 0.75, 1)
+omni_range = 10.0
+
+[node name="CounterLight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 2.6, -2.5)
+light_color = Color(1, 1, 0.9, 1)
+light_energy = 2.4
+spot_range = 5.0
+spot_angle = 55.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("Mat_floor")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="BackWall" type="StaticBody3D" parent="Walls"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/BackWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.0)
+shape = SubResource("BoxShape_wall_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/BackWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.0)
+mesh = SubResource("BoxMesh_wall_long")
+material_override = SubResource("Mat_wall")
+
+[node name="FrontWall" type="StaticBody3D" parent="Walls"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/FrontWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.0)
+shape = SubResource("BoxShape_wall_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/FrontWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.0)
+mesh = SubResource("BoxMesh_wall_long")
+material_override = SubResource("Mat_wall")
+
+[node name="LeftWall" type="StaticBody3D" parent="Walls"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/LeftWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.5, 0)
+shape = SubResource("BoxShape_wall_short")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/LeftWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.5, 0)
+mesh = SubResource("BoxMesh_wall_short")
+material_override = SubResource("Mat_wall")
+
+[node name="RightWall" type="StaticBody3D" parent="Walls"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/RightWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.5, 0)
+shape = SubResource("BoxShape_wall_short")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/RightWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.5, 0)
+mesh = SubResource("BoxMesh_wall_short")
+material_override = SubResource("Mat_wall")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("Mat_wall")
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Counter" type="StaticBody3D" parent="Kitchen"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kitchen/Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -3.2)
+shape = SubResource("BoxShape_counter")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Kitchen/Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -3.2)
+mesh = SubResource("BoxMesh_counter")
+material_override = SubResource("Mat_counter")
+
+[node name="Sink" parent="Kitchen" groups=["faucet"] instance=ExtResource("8_sink")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0.9, -3.2)
+
+[node name="Faucet" parent="Kitchen" instance=ExtResource("9_faucet")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0.95, -3.5)
+
+[node name="Drain" parent="Kitchen" instance=ExtResource("14_drain")]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0, 0.93, -3.0)
+
+[node name="Rack" parent="Kitchen" instance=ExtResource("10_rack")]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, -2.2, 0.91, -3.2)
+
+[node name="Shelf" parent="Kitchen" instance=ExtResource("13_shelf")]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 3.0, 2.1, -3.8)
+
+[node name="Clock" parent="Kitchen" instance=ExtResource("12_clock")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -2.0, 2.4, -3.85)
+
+[node name="Bin" parent="Kitchen" instance=ExtResource("11_bin")]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 3.0, 0.0, -2.5)
+
+[node name="TrashCan" type="Area3D" parent="Kitchen" groups=["trash"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.9, -2.5)
+collision_layer = 4
+collision_mask = 2
+monitoring = true
+script = ExtResource("15_trash")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kitchen/TrashCan"]
+shape = SubResource("BoxShape_trash_sensor")
+
+[node name="DishSpawnPoint" type="Marker3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.0, -3.1)
+
+[node name="DishSpawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.0, -3.1)
+script = ExtResource("7_spawner")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, -1.5)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="StartScreen" parent="." instance=ExtResource("3_start")]
+director_path = NodePath("../GameDirector")
+
+[node name="TerrorScreen" parent="." instance=ExtResource("4_terror")]
+results_layer_path = NodePath("../ResultsScreen")
+
+[node name="ResultsScreen" parent="." instance=ExtResource("5_results")]
+director_path = NodePath("../GameDirector")
+
+[node name="GameDirector" type="Node" parent="."]
+script = ExtResource("6_director")
+dish_spawner_path = NodePath("../DishSpawner")
+kitchen_scene_path = NodePath("../Kitchen")
+player_path = NodePath("../Player")
+head_path = NodePath("../Player/Head")
+hud_path = NodePath("../HUD")
+terror_layer_path = NodePath("../TerrorScreen")
+results_layer_path = NodePath("../ResultsScreen")
+start_layer_path = NodePath("../StartScreen")

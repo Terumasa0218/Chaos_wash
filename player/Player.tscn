@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://player/movement_controller.gd" id="2"]
+[ext_resource type="Script" path="res://player/player_camera_controller.gd" id="8"]
+[ext_resource type="Script" path="res://player/crosshair.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/dish_interactor.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/tool_manager.gd" id="11"]
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 0.4
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("2")
+move_speed = 4.2
+sprint_speed = 7.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("1")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+script = ExtResource("8")
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 78.0
+
+[node name="ToolManager" type="Node3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.18, -0.45)
+script = ExtResource("11")
+
+[node name="HoldAnchor" type="Node3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, -0.85)
+
+[node name="DishInteractor" type="Node3D" parent="Head"]
+script = ExtResource("10")
+tool_manager_path = NodePath("../ToolManager")
+hold_anchor_path = NodePath("../HoldAnchor")
+
+[node name="CrosshairLayer" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="Control" parent="CrosshairLayer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9")

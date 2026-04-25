@@ -1,0 +1,88 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/start_screen.gd" id="1_ss"]
+
+[node name="StartScreen" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_ss")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -260.0
+offset_right = 360.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+text = "🧽💥 皿洗いシミュレーター"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 48
+
+[node name="Subtitle" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+text = "〜バイトのカオスな3分間〜"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.6, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="InfoLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+text = "操作:
+E: 皿を持つ / 離す    LMB: 洗う・道具を使う
+RMB長押し→離す: 投げる    G: ゴミ箱へ
+1〜5: 道具切り替え    L: 舐める(押すな)
+F: 蛇口をしめる試み   Esc: マウス解放"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="StartButton" type="Button" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 60)
+text = "シフト開始"
+theme_override_font_sizes/font_size = 28
+
+[node name="HiScoreLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+text = "ハイスコア: 0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22

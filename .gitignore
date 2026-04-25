@@ -1,0 +1,6 @@
+.godot/
+build
+
+.DS_Store
+addons/
+.egg-info/

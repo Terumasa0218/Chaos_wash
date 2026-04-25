@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/dish.gd" id="1_dish"]
+[ext_resource type="PackedScene" path="res://assets/meshes/dish_plate.glb" id="2_vis"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 0.05
+radius = 0.13
+
+[node name="Dish" type="RigidBody3D" groups=["dish"]]
+collision_layer = 2
+collision_mask = 1
+mass = 0.5
+script = ExtResource("1_dish")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_1")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="MeshInstance" parent="Visual" instance=ExtResource("2_vis")]

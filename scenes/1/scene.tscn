@@ -1,0 +1,252 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/1/terrain.tscn" id="packedscene_697c3af8"]
+[ext_resource type="Script" path="res://addons/terrain_3d/utils/terrain_3d_objects.gd" id="script_fd734382"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/counter_0.glb" id="packedscene_b38d7b9f"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/table_0.glb" id="packedscene_d1646bbd"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_0.glb" id="packedscene_b0711d0f"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/rack_0.glb" id="packedscene_211463f0"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/table_1.glb" id="packedscene_4f13be05"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/whiteboard_0.glb" id="packedscene_a695d5b2"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/counter_1.glb" id="packedscene_fc2304b5"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/frame_0.glb" id="packedscene_df493923"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/drain_0.glb" id="packedscene_30d3ed15"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/shelf_0.glb" id="packedscene_c7941a07"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/shelf_1.glb" id="packedscene_60551164"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/rack_1.glb" id="packedscene_47dc1d33"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/bin_0.glb" id="packedscene_d3af5b0f"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/clock_0.glb" id="packedscene_f5dfe846"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/sink_0.glb" id="packedscene_7ef8e86b"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_1.glb" id="packedscene_91642521"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_2.glb" id="packedscene_d42b347a"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/sink_1.glb" id="packedscene_b93438a8"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/table_2.glb" id="packedscene_78bc1116"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_3.glb" id="packedscene_763e54e3"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_4.glb" id="packedscene_9eb0c37d"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_5.glb" id="packedscene_395df0ac"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_6.glb" id="packedscene_cbdaf0c7"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_7.glb" id="packedscene_4370d317"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/table_3.glb" id="packedscene_374bfb34"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/tray_8.glb" id="packedscene_bea5da41"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/faucet_0.glb" id="packedscene_606ddc60"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/individual_object_0.glb" id="packedscene_39238482"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/chair_0.glb" id="packedscene_6b35e0c8"]
+[ext_resource type="PackedScene" path="res://scenes/1/assets/individual_object_1.glb" id="packedscene_234d406b"]
+
+[node name="Scene_1" type="Node3D"]
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Terrain" parent="Terrain" instance=ExtResource("packedscene_697c3af8")]
+
+[node name="Structures" type="Node3D" parent="."]
+
+[node name="Terrain3DObjects" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="counter_0" parent="Structures/Terrain3DObjects" instance=ExtResource("packedscene_b38d7b9f")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 84.0, 0.431, 106.0)
+
+[node name="Terrain3DObjects2" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="table_0" parent="Structures/Terrain3DObjects2" instance=ExtResource("packedscene_d1646bbd")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -65.0, 0.378, 88.0)
+
+[node name="Terrain3DObjects3" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_0" parent="Structures/Terrain3DObjects3" instance=ExtResource("packedscene_b0711d0f")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 79.0, 0.37, 87.0)
+
+[node name="Terrain3DObjects4" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="rack_0" parent="Structures/Terrain3DObjects4" instance=ExtResource("packedscene_211463f0")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -47.0, 0.073, -83.0)
+
+[node name="Terrain3DObjects5" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="table_1" parent="Structures/Terrain3DObjects5" instance=ExtResource("packedscene_4f13be05")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 23.0, 0.299, 14.0)
+
+[node name="Terrain3DObjects6" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="whiteboard_0" parent="Structures/Terrain3DObjects6" instance=ExtResource("packedscene_a695d5b2")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -89.0, 0.132, -70.0)
+
+[node name="Terrain3DObjects7" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="counter_1" parent="Structures/Terrain3DObjects7" instance=ExtResource("packedscene_fc2304b5")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 50.0, 0.096, -48.0)
+
+[node name="Terrain3DObjects8" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="frame_0" parent="Structures/Terrain3DObjects8" instance=ExtResource("packedscene_df493923")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 58.0, 0.098, -53.0)
+
+[node name="Terrain3DObjects9" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="drain_0" parent="Structures/Terrain3DObjects9" instance=ExtResource("packedscene_30d3ed15")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -19.0, 0.242, 45.0)
+
+[node name="Terrain3DObjects10" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="shelf_0" parent="Structures/Terrain3DObjects10" instance=ExtResource("packedscene_c7941a07")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -60.0, 0.364, 84.0)
+
+[node name="Terrain3DObjects11" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="shelf_1" parent="Structures/Terrain3DObjects11" instance=ExtResource("packedscene_60551164")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -5.0, 0.248, 28.0)
+
+[node name="Terrain3DObjects12" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="rack_1" parent="Structures/Terrain3DObjects12" instance=ExtResource("packedscene_47dc1d33")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -116.0, 0.161, -52.0)
+
+[node name="Terrain3DObjects13" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="bin_0" parent="Structures/Terrain3DObjects13" instance=ExtResource("packedscene_d3af5b0f")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 41.0, 0.439, 109.0)
+
+[node name="Terrain3DObjects14" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="clock_0" parent="Structures/Terrain3DObjects14" instance=ExtResource("packedscene_f5dfe846")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -96.0, 0.169, -102.0)
+
+[node name="Terrain3DObjects15" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="sink_0" parent="Structures/Terrain3DObjects15" instance=ExtResource("packedscene_7ef8e86b")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 3.0, 0.211, -1.0)
+
+[node name="Terrain3DObjects16" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_1" parent="Structures/Terrain3DObjects16" instance=ExtResource("packedscene_91642521")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -87.0, 0.189, 27.0)
+
+[node name="Terrain3DObjects17" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_2" parent="Structures/Terrain3DObjects17" instance=ExtResource("packedscene_d42b347a")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -109.0, 0.108, -29.0)
+
+[node name="Terrain3DObjects18" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="sink_1" parent="Structures/Terrain3DObjects18" instance=ExtResource("packedscene_b93438a8")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -18.0, 0.183, -13.0)
+
+[node name="Terrain3DObjects19" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="table_2" parent="Structures/Terrain3DObjects19" instance=ExtResource("packedscene_78bc1116")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 74.0, 0.081, -55.0)
+
+[node name="Terrain3DObjects20" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_3" parent="Structures/Terrain3DObjects20" instance=ExtResource("packedscene_763e54e3")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 102.0, 0.264, 54.0)
+
+[node name="Terrain3DObjects21" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_4" parent="Structures/Terrain3DObjects21" instance=ExtResource("packedscene_9eb0c37d")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -53.0, 0.285, 59.0)
+
+[node name="Terrain3DObjects22" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_5" parent="Structures/Terrain3DObjects22" instance=ExtResource("packedscene_395df0ac")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -64.0, 0.061, -49.0)
+
+[node name="Terrain3DObjects23" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_6" parent="Structures/Terrain3DObjects23" instance=ExtResource("packedscene_cbdaf0c7")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -86.0, 0.083, -39.0)
+
+[node name="Terrain3DObjects24" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_7" parent="Structures/Terrain3DObjects24" instance=ExtResource("packedscene_4370d317")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -44.0, 0.039, -57.0)
+
+[node name="Terrain3DObjects25" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="table_3" parent="Structures/Terrain3DObjects25" instance=ExtResource("packedscene_374bfb34")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 74.0, 0.091, -80.0)
+
+[node name="Terrain3DObjects26" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="tray_8" parent="Structures/Terrain3DObjects26" instance=ExtResource("packedscene_bea5da41")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -80.0, 0.213, 35.0)
+
+[node name="Terrain3DObjects27" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="faucet_0" parent="Structures/Terrain3DObjects27" instance=ExtResource("packedscene_606ddc60")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 0.0, 0.161, -19.0)
+
+[node name="Terrain3DObjects28" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="individual_object_0" parent="Structures/Terrain3DObjects28" instance=ExtResource("packedscene_39238482")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -65.0, 0.256, 50.0)
+
+[node name="Terrain3DObjects29" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="chair_0" parent="Structures/Terrain3DObjects29" instance=ExtResource("packedscene_6b35e0c8")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, 60.0, 0.041, -75.0)
+
+[node name="Terrain3DObjects30" type="Node3D" parent="Structures"]
+script = ExtResource("script_fd734382")
+metadata/_custom_type_script = "" 
+
+[node name="individual_object_1" parent="Structures/Terrain3DObjects30" instance=ExtResource("packedscene_234d406b")]
+transform = Transform3D(1.0, 0.0, 0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 1.0, -42.0, 0.272, 55.0)
